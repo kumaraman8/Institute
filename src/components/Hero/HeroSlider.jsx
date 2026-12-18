@@ -4,11 +4,11 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import "./HeroSlider.css";
 
 const carouselSlides = [
-  "/public/images/hero/image_693ac56c387f3.png",
-  "/public/images/hero/image_693c16e8edc0f.png",
-  "/public/images/hero/image_693ac564b53f7.png",
-  "/public/images/hero/image_69461fecb4485.png",
-  "/public/images/hero/image_693f9234e2feb.png",
+  "/images/hero/image_693ac56c387f3.png",
+  "/images/hero/image_693c16e8edc0f.png",
+  "/images/hero/image_693ac564b53f7.png",
+  "/images/hero/image_69461fecb4485.png",
+  "/images/hero/image_693f9234e2feb.png",
 ];
 
 const HeroSlider = () => {
