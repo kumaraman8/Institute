@@ -1,0 +1,43 @@
+
+.announcement-bar {
+  width: 100%;
+  overflow: hidden;
+  background-color: #0875a5;
+  padding: 14px 0;
+}
+
+.announcement-track {
+  display: flex;
+  width: max-content;
+  animation: announcement-scroll 15s linear infinite;
+}
+
+.announcement-text {
+  flex-shrink: 0;
+  padding-right: 60px;
+  white-space: nowrap;
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+@keyframes announcement-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Mouse le jaane par scrolling pause hogi */
+.announcement-bar:hover .announcement-track {
+  animation-play-state: paused;
+}
+
+@media (max-width: 640px) {
+  .announcement-text {
+    font-size: 16px;
+  }
+}

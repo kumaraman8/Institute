@@ -1,0 +1,83 @@
+
+.hero-slider {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  aspect-ratio: 8 / 3;
+  background: #f5f3ff;
+}
+
+/* All images container */
+.hero-slider-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+
+  transition: transform 1000ms ease-in-out;
+}
+
+/* Individual slide */
+.hero-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Navigation buttons */
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 65px;
+  height: 65px;
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(70, 70, 70, 0.65);
+  color: white;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.slider-arrow:hover {
+  background: rgba(30, 30, 30, 0.9);
+}
+
+.slider-prev {
+  left: 15px;
+}
+
+.slider-next {
+  right: 15px;
+}
+
+@media (max-width: 640px) {
+  .hero-slider {
+    aspect-ratio: 4 / 3;
+  }
+
+  .slider-arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  .slider-prev {
+    left: 8px;
+  }
+
+  .slider-next {
+    right: 8px;
+  }
+}
