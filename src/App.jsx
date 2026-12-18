@@ -1,24 +1,12 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import Header from './components/Header/Header'
-import Navbar from './components/Navbar/Navbar'
-import AnnouncementBar from './components/AnnouncementBar/AnnouncementBar'
-import HeroSlider from './components/Hero/HeroSlider'
-
-// import './App.css'
+import PublicLayout from "./layouts/PublicLayout";
+import Home from "./page/Home/Home";
 
 function App() {
-
   return (
-    <>
-      <Header/>
-      <Navbar/>
-      <AnnouncementBar/>
-      <HeroSlider/>
-    </>
-  )
+    <PublicLayout
+      renderContent={({ onOpenEnroll }) => <Home onOpenEnroll={onOpenEnroll} />}
+    />
+  );
 }
 
-export default App
+export default App;

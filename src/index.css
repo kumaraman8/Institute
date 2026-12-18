@@ -1,5 +1,19 @@
-
 @import "tailwindcss";
+
+:root {
+  --color-primary: #006ea6;
+  --color-secondary: #006ea6;
+  --color-indigo: #2f57ef;
+  --color-purple-start: #7366ff;
+  --color-purple-end: #5e54d6;
+  --color-extra2: #f9f9ff;
+  --color-heading: #101828;
+  --color-body: #475467;
+  --color-muted: #667085;
+  --color-border: #eceef5;
+  --shadow-card: 0 10px 35px rgba(16, 24, 40, 0.06);
+  --shadow-card-hover: 0 18px 45px rgba(0, 110, 166, 0.12);
+}
 
 * {
   box-sizing: border-box;
@@ -11,5 +25,244 @@ html {
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: "Poppins", Arial, sans-serif;
+  color: var(--color-body);
+  background-color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-heading);
+}
+
+/* Scroll-reveal (SAL-style) */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gradient backgrounds matching sittech.info */
+.bg-extra2 {
+  background-color: var(--color-extra2);
+}
+
+.bg-gradient-events {
+  background: linear-gradient(135deg, #5d87ff 0%, #8676ff 52%, #b589f6 100%);
+}
+
+/* Scalloped / Starburst Discount & Date Badge */
+.scalloped-badge {
+  background: linear-gradient(135deg, #6b5ce7 0%, #a84be6 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(120, 75, 230, 0.35);
+}
+
+/* Enroll Now sliding text pill animation */
+@keyframes enrollTextSlide {
+  0% {
+    transform: translateX(0%);
+  }
+  45% {
+    transform: translateX(110%);
+    opacity: 0;
+  }
+  50% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  95%, 100% {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+}
+
+.enroll-pill-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2f57ef, #8b7bff, #006ea6, #2f57ef);
+  background-size: 200% 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+}
+
+.enroll-pill-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(47, 87, 239, 0.25);
+}
+
+.enroll-pill-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #192335;
+  border-radius: 9999px;
+  padding: 10px 24px;
+  font-weight: 600;
+  font-size: 14px;
+  overflow: hidden;
+  min-width: 132px;
+}
+
+.enroll-pill-text {
+  display: inline-block;
+  white-space: nowrap;
+  animation: enrollTextSlide 4.2s ease-in-out infinite;
+}
+
+.enroll-pill-btn:hover .enroll-pill-text {
+  animation-play-state: paused;
+}
+
+/* Partner logo infinite marquee */
+@keyframes brandMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.brand-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 72px;
+  animation: brandMarquee 40s linear infinite;
+}
+
+.brand-marquee-wrapper:hover .brand-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Startup modal animations */
+@keyframes popupFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popupZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Sticky 3D bar & WhatsApp animations */
+@keyframes float3D {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes whatsappFloat3D {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes whatsappPulse3D {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes whatsappIconBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes purplePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(115, 102, 255, 0.45);
+  }
+  60% {
+    box-shadow: 0 0 0 10px rgba(115, 102, 255, 0);
+  }
+}
+
+/* Shine sweep on quick action icons */
+.quick-action-icon {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.quick-action-icon::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(25deg);
+  transition: left 0.55s ease;
+}
+
+.quick-action-item:hover .quick-action-icon {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(16, 24, 40, 0.14);
+}
+
+.quick-action-item:hover .quick-action-icon::after {
+  left: 130%;
+}
+
+/* Hide scrollbars on testimonial rail while preserving drag/wheel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

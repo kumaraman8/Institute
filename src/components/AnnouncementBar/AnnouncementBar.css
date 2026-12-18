@@ -1,43 +1,41 @@
-
 .announcement-bar {
   width: 100%;
   overflow: hidden;
-  background-color: #0875a5;
-  padding: 14px 0;
+  background: linear-gradient(90deg, #006ea6 0%, #0875a5 50%, #006ea6 100%);
+  padding: 11px 0;
 }
 
 .announcement-track {
   display: flex;
   width: max-content;
-  animation: announcement-scroll 15s linear infinite;
+  animation: announcement-scroll 28s linear infinite;
 }
 
 .announcement-text {
   flex-shrink: 0;
-  padding-right: 60px;
+  padding-right: 72px;
   white-space: nowrap;
-  color: white;
-  font-size: 22px;
-  font-weight: 700;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
 }
 
 @keyframes announcement-scroll {
   from {
     transform: translateX(0);
   }
-
   to {
     transform: translateX(-50%);
   }
 }
 
-/* Mouse le jaane par scrolling pause hogi */
 .announcement-bar:hover .announcement-track {
   animation-play-state: paused;
 }
 
 @media (max-width: 640px) {
   .announcement-text {
-    font-size: 16px;
+    font-size: 14px;
   }
 }

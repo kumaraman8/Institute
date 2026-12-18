@@ -25,7 +25,7 @@ const Header = () => {
                             EDUSPHERE INSTITUTE OF TECHNOLOGY
                         </h1>
 
-                        <h2 className="text-sm sm:texgt-l md:text-xl font-bold text-gray-800 mt-1">
+                        <h2 className="text-sm sm:text-lg md:text-xl font-bold text-gray-800 mt-1">
                             AN ISO 9001:2015 Certified Computer Eduction
                         </h2>
 

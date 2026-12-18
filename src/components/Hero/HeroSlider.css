@@ -40,19 +40,48 @@
   align-items: center;
   justify-content: center;
 
-  width: 65px;
-  height: 65px;
+  width: 54px;
+  height: 54px;
   border: none;
   border-radius: 50%;
 
-  background: rgba(70, 70, 70, 0.65);
+  background: rgba(16, 24, 40, 0.55);
   color: white;
   cursor: pointer;
   z-index: 2;
+  transition: transform 0.25s ease, background-color 0.25s ease;
 }
 
 .slider-arrow:hover {
-  background: rgba(30, 30, 30, 0.9);
+  background: rgba(0, 110, 166, 0.92);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.slider-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 3;
+}
+
+.slider-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.55);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.slider-dot.is-active {
+  width: 26px;
+  background: #006ea6;
 }
 
 .slider-prev {
