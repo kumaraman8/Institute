@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link, NavLink } from "react-router-dom";
 import {
   ChevronDown,
   Menu,
@@ -7,27 +8,33 @@ import {
   Smartphone,
   GraduationCap,
 } from "lucide-react";
+import { APP_CONFIG } from "../../config/appConfig";
 import "./Navbar.css";
 
 const courseDropdownItems = [
-  { label: "All Courses", href: "#courses" },
-  { label: "Computer Courses", href: "#categories" },
-  { label: "Programming Courses", href: "#categories" },
-  { label: "Professional Courses", href: "#courses" },
-  { label: "Diploma Course", href: "#courses" },
-  { label: "Certificate Course", href: "#categories" },
-  { label: "E-Accounting Course", href: "#categories" },
-  { label: "Graphic Designing Course", href: "#categories" },
+  { label: "All Courses", to: "/courses" },
+  { label: "Computer Courses", to: "/courses?category=All%20Programming%20Course" },
+  { label: "Programming Courses", to: "/courses?category=All%20Programming%20Course" },
+  { label: "Professional Courses", to: "/courses?category=Professional%20Course" },
+  { label: "Diploma Course", to: "/courses?category=Diploma%20Course" },
+  { label: "Certificate Course", to: "/courses?category=Certificate%20Course" },
+  { label: "E-Accounting Course", to: "/courses?category=E-Accounting%20Course" },
+  { label: "Graphic Designing Course", to: "/courses?category=Graphic%20Designing%20Course" },
 ];
 
 const aboutDropdownItems = [
-  { label: "Our Institute", href: "#about" },
-  { label: "Our Faculty", href: "#faculty" },
-  { label: "Achievements & Stats", href: "#achievements" },
-  { label: "Student Testimonials", href: "#performers" },
+  { label: "Our Institute", to: "/about" },
+  { label: "Our Faculty", to: "/about#faculty" },
+  { label: "Achievements & Stats", to: "/about#achievements" },
+  { label: "Student Testimonials", to: "/about#performers" },
 ];
 
-const Navbar = ({ onOpenEnroll }) => {
+const navLinkClass = ({ isActive }) =>
+  `text-[15px] font-semibold transition-colors ${
+    isActive ? "text-[#006ea6]" : "text-[#192335] hover:text-[#2f57ef]"
+  }`;
+
+const Navbar = ({ siteInfo = APP_CONFIG, onOpenEnroll }) => {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [mobileDropdown, setMobileDropdown] = useState(null);
@@ -70,12 +77,9 @@ const Navbar = ({ onOpenEnroll }) => {
           <div className="flex items-center justify-between h-[74px]">
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-6 xl:gap-7">
-              <a
-                href="#home"
-                className="text-[15px] font-semibold text-[#192335] hover:text-[#2f57ef] transition-colors"
-              >
+              <NavLink to="/" end className={navLinkClass}>
                 Home
-              </a>
+              </NavLink>
 
               {/* Courses Dropdown */}
               <div
@@ -104,14 +108,14 @@ const Navbar = ({ onOpenEnroll }) => {
                 {activeDropdown === "courses" && (
                   <div className="submenu-rich">
                     {courseDropdownItems.map((item) => (
-                      <a
+                      <Link
                         key={item.label}
-                        href={item.href}
+                        to={item.to}
                         onClick={() => setActiveDropdown(null)}
                         className="submenu-rich-link"
                       >
                         {item.label}
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 )}
@@ -144,58 +148,42 @@ const Navbar = ({ onOpenEnroll }) => {
                 {activeDropdown === "about" && (
                   <div className="submenu-rich">
                     {aboutDropdownItems.map((item) => (
-                      <a
+                      <Link
                         key={item.label}
-                        href={item.href}
+                        to={item.to}
                         onClick={() => setActiveDropdown(null)}
                         className="submenu-rich-link"
                       >
                         {item.label}
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 )}
               </div>
 
-              <a
-                href="#performers"
-                className="text-[15px] font-semibold text-[#192335] hover:text-[#2f57ef] transition-colors"
-              >
-                Top Performers
-              </a>
+              <NavLink to="/events" className={navLinkClass}>
+                Events
+              </NavLink>
 
-              <a
-                href="#events"
-                className="text-[15px] font-semibold text-[#192335] hover:text-[#2f57ef] transition-colors"
-              >
-                Gallery
-              </a>
-
-              <a
-                href="#posts"
-                className="text-[15px] font-semibold text-[#192335] hover:text-[#2f57ef] transition-colors"
-              >
-                Our Services
-              </a>
-
-              <a
-                href="#faq"
-                className="text-[15px] font-semibold text-[#192335] hover:text-[#2f57ef] transition-colors"
-              >
+              <NavLink to="/verification" className={navLinkClass}>
                 Verification
-              </a>
+              </NavLink>
+
+              <NavLink to="/contact" className={navLinkClass}>
+                Contact
+              </NavLink>
             </div>
 
             {/* Mobile Left Utility (Login + App) */}
             <div className="flex lg:hidden items-center gap-4">
-              <a
-                href="#enroll"
+              <button
+                type="button"
                 onClick={handleEnrollClick}
-                className="flex items-center gap-1.5 text-sm font-semibold text-[#192335]"
+                className="flex items-center gap-1.5 text-sm font-semibold text-[#192335] cursor-pointer"
               >
                 <LogIn size={18} className="text-[#006ea6]" />
                 Login
-              </a>
+              </button>
               <a
                 href="#footer"
                 className="flex items-center gap-1.5 text-sm font-semibold text-[#192335]"
@@ -207,14 +195,14 @@ const Navbar = ({ onOpenEnroll }) => {
 
             {/* Right Side Desktop Utility Buttons */}
             <div className="hidden lg:flex items-center gap-5">
-              <a
-                href="#enroll"
+              <button
+                type="button"
                 onClick={handleEnrollClick}
-                className="flex items-center gap-2 text-[15px] font-semibold text-[#192335] hover:text-[#2f57ef] transition-colors"
+                className="flex items-center gap-2 text-[15px] font-semibold text-[#192335] hover:text-[#2f57ef] transition-colors cursor-pointer"
               >
                 <LogIn size={18} className="text-[#006ea6]" />
                 Login
-              </a>
+              </button>
 
               <a
                 href="#footer"
@@ -224,15 +212,15 @@ const Navbar = ({ onOpenEnroll }) => {
                 Open App
               </a>
 
-              <a
-                href="#enroll"
+              <button
+                type="button"
                 onClick={handleEnrollClick}
-                className="enroll-pill-btn"
+                className="enroll-pill-btn cursor-pointer"
               >
                 <span className="enroll-pill-inner">
                   <span className="enroll-pill-text">Enroll Now</span>
                 </span>
-              </a>
+              </button>
             </div>
 
             {/* Mobile Menu Hamburger Button */}
@@ -263,11 +251,11 @@ const Navbar = ({ onOpenEnroll }) => {
               <div className="flex items-center justify-between pb-5 border-b border-gray-100">
                 <div className="flex items-center gap-3">
                   <div className="h-11 w-11 rounded-full border-2 border-[#006ea6] flex items-center justify-center font-extrabold text-xl text-[#006ea6]">
-                    E
+                    {siteInfo.logoLetter}
                   </div>
                   <div>
                     <p className="text-sm font-bold text-[#101828] leading-tight">
-                      EduSphere
+                      {siteInfo.shortName}
                     </p>
                     <p className="text-[11px] text-[#667085]">
                       Institute of Technology
@@ -286,13 +274,13 @@ const Navbar = ({ onOpenEnroll }) => {
 
               {/* Drawer Links */}
               <div className="mt-5 space-y-1">
-                <a
-                  href="#home"
+                <Link
+                  to="/"
                   onClick={closeMenu}
                   className="block py-2.5 px-2 font-semibold text-[#192335] border-b border-gray-100"
                 >
                   Home
-                </a>
+                </Link>
 
                 {/* Mobile Courses Accordion */}
                 <div className="border-b border-gray-100">
@@ -316,14 +304,14 @@ const Navbar = ({ onOpenEnroll }) => {
                   >
                     <div className="pl-4 space-y-1.5">
                       {courseDropdownItems.map((item) => (
-                        <a
+                        <Link
                           key={item.label}
-                          href={item.href}
+                          to={item.to}
                           onClick={closeMenu}
                           className="block py-1.5 text-sm text-[#475467] hover:text-[#006ea6]"
                         >
                           {item.label}
-                        </a>
+                        </Link>
                       ))}
                     </div>
                   </div>
@@ -351,60 +339,53 @@ const Navbar = ({ onOpenEnroll }) => {
                   >
                     <div className="pl-4 space-y-1.5">
                       {aboutDropdownItems.map((item) => (
-                        <a
+                        <Link
                           key={item.label}
-                          href={item.href}
+                          to={item.to}
                           onClick={closeMenu}
                           className="block py-1.5 text-sm text-[#475467] hover:text-[#006ea6]"
                         >
                           {item.label}
-                        </a>
+                        </Link>
                       ))}
                     </div>
                   </div>
                 </div>
 
-                <a
-                  href="#performers"
+                <Link
+                  to="/events"
                   onClick={closeMenu}
                   className="block py-2.5 px-2 font-semibold text-[#192335] border-b border-gray-100"
                 >
-                  Top Performers
-                </a>
-                <a
-                  href="#events"
-                  onClick={closeMenu}
-                  className="block py-2.5 px-2 font-semibold text-[#192335] border-b border-gray-100"
-                >
-                  Gallery
-                </a>
-                <a
-                  href="#posts"
-                  onClick={closeMenu}
-                  className="block py-2.5 px-2 font-semibold text-[#192335] border-b border-gray-100"
-                >
-                  Our Services
-                </a>
-                <a
-                  href="#faq"
+                  Events
+                </Link>
+                <Link
+                  to="/verification"
                   onClick={closeMenu}
                   className="block py-2.5 px-2 font-semibold text-[#192335] border-b border-gray-100"
                 >
                   Verification
-                </a>
+                </Link>
+                <Link
+                  to="/contact"
+                  onClick={closeMenu}
+                  className="block py-2.5 px-2 font-semibold text-[#192335] border-b border-gray-100"
+                >
+                  Contact
+                </Link>
               </div>
             </div>
 
             {/* Drawer Footer CTA */}
             <div className="pt-6 space-y-3 border-t border-gray-100">
-              <a
-                href="#enroll"
+              <button
+                type="button"
                 onClick={handleEnrollClick}
-                className="flex items-center justify-center gap-2 w-full bg-[#006ea6] text-white py-3 rounded-full font-semibold shadow-md hover:bg-[#005885] transition-colors"
+                className="flex items-center justify-center gap-2 w-full bg-[#006ea6] text-white py-3 rounded-full font-semibold shadow-md hover:bg-[#005885] transition-colors cursor-pointer"
               >
                 <GraduationCap size={20} />
                 Enroll Now
-              </a>
+              </button>
             </div>
           </div>
         </div>

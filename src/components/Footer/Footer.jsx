@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Phone,
@@ -6,8 +7,9 @@ import {
   MessageCircle,
   Smartphone,
 } from "lucide-react";
+import { APP_CONFIG } from "../../config/appConfig";
 
-const Footer = ({ onOpenEnroll }) => {
+const Footer = ({ siteInfo = APP_CONFIG, onOpenEnroll }) => {
   return (
     <footer id="footer" className="bg-white border-t border-gray-200 pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-4">
@@ -15,19 +17,19 @@ const Footer = ({ onOpenEnroll }) => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-gray-100">
           {/* Column 1: Brand & Apps */}
           <div>
-            <div className="flex items-center gap-3">
+            <Link to="/" className="flex items-center gap-3">
               <div className="h-14 w-14 rounded-full border-4 border-[#006ea6] flex items-center justify-center font-extrabold text-2xl text-[#006ea6] shrink-0">
-                E
+                {siteInfo.logoLetter}
               </div>
               <div>
-                <h4 className="text-base font-extrabold text-[#101828] leading-tight">
-                  EDUSPHERE
+                <h4 className="text-base font-extrabold text-[#101828] leading-tight uppercase">
+                  {siteInfo.shortName}
                 </h4>
                 <p className="text-xs font-semibold text-[#006ea6]">
                   Institute of Technology
                 </p>
               </div>
-            </div>
+            </Link>
 
             <p className="mt-4 text-sm text-[#475467] leading-relaxed">
               An ISO 9001:2015 Certified Computer &amp; Professional Education
@@ -50,13 +52,10 @@ const Footer = ({ onOpenEnroll }) => {
 
             {/* App Store & Google Play Badges */}
             <div className="mt-5 flex flex-wrap gap-2.5">
-              <a
-                href="#footer"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onOpenEnroll?.("Mobile App Access");
-                }}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#101828] text-white text-xs font-semibold hover:bg-[#006ea6] transition-colors"
+              <button
+                type="button"
+                onClick={() => onOpenEnroll?.("Mobile App Access")}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#101828] text-white text-xs font-semibold hover:bg-[#006ea6] transition-colors cursor-pointer"
               >
                 <Smartphone size={16} />
                 <span>
@@ -65,14 +64,11 @@ const Footer = ({ onOpenEnroll }) => {
                   </span>
                   Google Play
                 </span>
-              </a>
-              <a
-                href="#footer"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onOpenEnroll?.("Mobile App Access");
-                }}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#101828] text-white text-xs font-semibold hover:bg-[#006ea6] transition-colors"
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenEnroll?.("Mobile App Access")}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#101828] text-white text-xs font-semibold hover:bg-[#006ea6] transition-colors cursor-pointer"
               >
                 <Smartphone size={16} />
                 <span>
@@ -81,7 +77,7 @@ const Footer = ({ onOpenEnroll }) => {
                   </span>
                   App Store
                 </span>
-              </a>
+              </button>
             </div>
           </div>
 
@@ -92,71 +88,70 @@ const Footer = ({ onOpenEnroll }) => {
             </h5>
             <ul className="space-y-3 text-sm text-[#475467]">
               {[
-                { label: "Study Materials", href: "#courses" },
-                { label: "Certificates", href: "#faq" },
-                { label: "Our Affiliations", href: "#about" },
-                { label: "Authorized Centers", href: "#achievements" },
-                { label: "Important Links", href: "#posts" },
-                { label: "Fee & Payment Details", href: "#faq" },
+                { label: "All Courses", to: "/courses" },
+                { label: "Certificate Verification", to: "/verification" },
+                { label: "Our Affiliations", to: "/about" },
+                { label: "Achievements & Stats", to: "/about#achievements" },
+                { label: "Upcoming Events", to: "/events" },
+                { label: "Fee & Payment Details", to: "/verification#faq" },
               ].map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.to}
                     className="hover:text-[#006ea6] hover:pl-1 transition-all inline-block"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Column 3: Our Company */}
+          {/* Column 3: Our Institute */}
           <div>
             <h5 className="text-base font-bold text-[#101828] mb-5">
               Our Institute
             </h5>
             <ul className="space-y-3 text-sm text-[#475467]">
               <li>
-                <a
-                  href="#about"
+                <Link
+                  to="/about"
                   className="hover:text-[#006ea6] hover:pl-1 transition-all inline-block"
                 >
-                  About EduSphere
-                </a>
+                  About {siteInfo.shortName}
+                </Link>
               </li>
               <li>
-                <a
-                  href="#faculty"
+                <Link
+                  to="/about#faculty"
                   className="hover:text-[#006ea6] hover:pl-1 transition-all inline-block"
                 >
                   Our Faculty &amp; Staff
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#events"
+                <Link
+                  to="/events"
                   className="hover:text-[#006ea6] hover:pl-1 transition-all inline-block"
                 >
                   Upcoming Events
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#posts"
+                <Link
+                  to="/#posts"
                   className="hover:text-[#006ea6] hover:pl-1 transition-all inline-block"
                 >
                   Blog &amp; Updates
-                </a>
+                </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenEnroll?.("Career & Admissions")}
-                  className="hover:text-[#006ea6] hover:pl-1 transition-all cursor-pointer"
+                <Link
+                  to="/contact"
+                  className="hover:text-[#006ea6] hover:pl-1 transition-all inline-block"
                 >
                   Contact Us
-                </button>
+                </Link>
               </li>
             </ul>
           </div>
@@ -170,42 +165,36 @@ const Footer = ({ onOpenEnroll }) => {
               <li className="flex items-start gap-3">
                 <Phone size={17} className="text-[#006ea6] shrink-0 mt-0.5" />
                 <div>
-                  <a
-                    href="tel:+919811000101"
-                    className="block hover:text-[#006ea6] transition-colors"
-                  >
-                    +91 98110 00101
-                  </a>
-                  <a
-                    href="tel:+919811000102"
-                    className="block hover:text-[#006ea6] transition-colors"
-                  >
-                    +91 98110 00102
-                  </a>
+                  {siteInfo.contact.phones.map((phone) => (
+                    <a
+                      key={phone}
+                      href={`tel:${phone.replace(/\s+/g, "")}`}
+                      className="block hover:text-[#006ea6] transition-colors"
+                    >
+                      {phone}
+                    </a>
+                  ))}
                 </div>
               </li>
 
               <li className="flex items-start gap-3">
                 <Mail size={17} className="text-[#006ea6] shrink-0 mt-0.5" />
                 <a
-                  href="mailto:admissions@edusphere.edu.in"
+                  href={`mailto:${siteInfo.contact.email}`}
                   className="hover:text-[#006ea6] transition-colors break-all"
                 >
-                  admissions@edusphere.edu.in
+                  {siteInfo.contact.email}
                 </a>
               </li>
 
               <li className="flex items-start gap-3">
                 <MapPin size={17} className="text-[#006ea6] shrink-0 mt-0.5" />
-                <span>
-                  EduSphere Institute of Technology Campus, Computer &amp;
-                  Professional Education Center
-                </span>
+                <span>{siteInfo.contact.address}</span>
               </li>
 
               <li className="pt-1">
                 <a
-                  href="https://wa.me/919811000101"
+                  href={`https://wa.me/${siteInfo.contact.whatsappNumber}`}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#25D366]/15 text-[#15803d] font-semibold text-xs hover:bg-[#25D366] hover:text-white transition-colors"
@@ -223,21 +212,21 @@ const Footer = ({ onOpenEnroll }) => {
           <p className="text-center sm:text-left">
             Copyright © 2026{" "}
             <span className="font-semibold text-[#101828]">
-              EduSphere Institute of Technology
+              {siteInfo.shortName} Institute of Technology
             </span>
             . All Rights Reserved.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-5">
-            <a href="#faq" className="hover:text-[#006ea6] transition-colors">
+            <Link to="/verification#faq" className="hover:text-[#006ea6] transition-colors">
               Privacy policy
-            </a>
-            <a href="#faq" className="hover:text-[#006ea6] transition-colors">
+            </Link>
+            <Link to="/verification#faq" className="hover:text-[#006ea6] transition-colors">
               Terms and conditions
-            </a>
-            <a href="#faq" className="hover:text-[#006ea6] transition-colors">
+            </Link>
+            <Link to="/verification#faq" className="hover:text-[#006ea6] transition-colors">
               Refund policy
-            </a>
+            </Link>
           </div>
         </div>
       </div>

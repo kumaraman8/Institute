@@ -1,106 +1,15 @@
 import { useState } from "react";
-import {
-  Star,
-  ArrowRight,
-  Layers,
-  Monitor,
-  Printer,
-  Code,
-  TrendingUp,
-  Calculator,
-  Video,
-} from "lucide-react";
+import { Star, ArrowRight, TrendingUp } from "lucide-react";
 import SectionTitle from "../../../components/Common/SectionTitle";
 import { useInView } from "../../../hooks/useInView";
+import { getIconByName } from "../../../utils/iconMap";
+import { COURSES_DATA } from "../../../data/instituteData";
 
-const popularCourses = [
-  {
-    id: "agd",
-    code: "ED-AGD-101",
-    title: "Advance Diploma In Graphic Designing",
-    category: "Diploma Course",
-    discount: "-11% Off",
-    rating: 5,
-    reviews: 5,
-    icon: Layers,
-    gradient: "from-[#006ea6] via-[#1c85bd] to-[#2f57ef]",
-    description:
-      "Master Photoshop, Illustrator, CorelDRAW, UI layouts, and print branding with live agency projects.",
-  },
-  {
-    id: "adpr",
-    code: "ED-HWD-204",
-    title: "Advance Diploma In Hardware & Printer Repairing",
-    category: "Diploma Course",
-    discount: "-11% Off",
-    rating: 4,
-    reviews: 3,
-    icon: Printer,
-    gradient: "from-[#2f57ef] via-[#5e54d6] to-[#7366ff]",
-    description:
-      "Hands-on chip-level hardware diagnostics, laptop servicing, and laser/inkjet printer troubleshooting.",
-  },
-  {
-    id: "adca",
-    code: "ED-DCA-302",
-    title: "Advance Diploma In Computer Application (ADCA)",
-    category: "Diploma Course",
-    discount: "-36% Off",
-    rating: 5,
-    reviews: 12,
-    icon: Monitor,
-    gradient: "from-[#005885] via-[#006ea6] to-[#38bdf8]",
-    description:
-      "Complete 1-year career program covering MS Office, Tally Prime with GST, Web Basics, and IT Tools.",
-  },
-  {
-    id: "fullstack",
-    code: "ED-WEB-405",
-    title: "Full Stack Web Development (MERN)",
-    category: "Programming Course",
-    discount: "-25% Off",
-    rating: 5,
-    reviews: 19,
-    icon: Code,
-    gradient: "from-[#1e3a8a] via-[#2f57ef] to-[#6366f1]",
-    description:
-      "Build real-world web apps with HTML5, Tailwind CSS, JavaScript, React, Node.js, and MongoDB.",
-  },
-  {
-    id: "tally",
-    code: "ED-ACC-501",
-    title: "E-Accounting & Tally Prime with GST",
-    category: "E-Accounting Course",
-    discount: "-20% Off",
-    rating: 5,
-    reviews: 9,
-    icon: Calculator,
-    gradient: "from-[#047857] via-[#006ea6] to-[#0284c7]",
-    description:
-      "Practical accounting workflows, GST return filing, TDS, payroll management, and business invoicing.",
-  },
-  {
-    id: "dm",
-    code: "ED-DGM-608",
-    title: "Digital Marketing & Video Editing Pro",
-    category: "Professional Course",
-    discount: "-30% Off",
-    rating: 5,
-    reviews: 14,
-    icon: Video,
-    gradient: "from-[#7c3aed] via-[#a855f7] to-[#ec4899]",
-    description:
-      "SEO, Meta & Google Ads, eCommerce growth, Premiere Pro, and After Effects practical training.",
-  },
-];
-
-const CoursesSection = ({ onOpenEnroll }) => {
+const CoursesSection = ({ courses = COURSES_DATA, onOpenEnroll }) => {
   const [showAll, setShowAll] = useState(false);
   const [sectionRef, inView] = useInView();
 
-  const visibleCourses = showAll
-    ? popularCourses
-    : popularCourses.slice(0, 3);
+  const visibleCourses = showAll ? courses : courses.slice(0, 3);
 
   return (
     <section id="courses" ref={sectionRef} className="py-16 md:py-24 bg-[#f9f9ff]">
@@ -115,7 +24,7 @@ const CoursesSection = ({ onOpenEnroll }) => {
 
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {visibleCourses.map((course, idx) => {
-            const Icon = course.icon;
+            const Icon = course.icon || getIconByName(course.iconName);
             return (
               <article
                 key={course.id}

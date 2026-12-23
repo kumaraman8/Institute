@@ -1,53 +1,14 @@
 import { useState } from "react";
-import { ArrowRight, BookOpen, Cpu, Briefcase, X, Calendar } from "lucide-react";
+import { ArrowRight, X, Calendar } from "lucide-react";
 import SectionTitle from "../../../components/Common/SectionTitle";
 import { useInView } from "../../../hooks/useInView";
+import { POSTS_DATA } from "../../../data/instituteData";
 
-const posts = [
-  {
-    id: "future-skills",
-    featured: true,
-    title: "Future-Ready Computer Skills Every Student Must Learn",
-    excerpt:
-      "Discover how combining office automation, cloud tools, coding fundamentals, and practical project experience builds a strong career foundation.",
-    content:
-      "In today's digital workplace, employers look beyond theoretical degrees. Students who practice real spreadsheets, presentation systems, accounting software, design tools, and web fundamentals step into interviews with demonstrable confidence. At EduSphere Institute of Technology, every module is paired with hands-on lab assignments.",
-    date: "Dec 2026",
-    category: "Career Skills",
-    icon: Cpu,
-    image: "/images/hero/image_693ac56c387f3.png",
-  },
-  {
-    id: "in-demand",
-    featured: false,
-    title: "Most In-Demand Computer Courses in 2026",
-    excerpt:
-      "From Full Stack Web Development and E-Accounting with GST to Graphic Design—explore tracks with strong hiring demand.",
-    content:
-      "Practical diplomas like ADCA, MERN Web Development, Tally Prime with GST, and Digital Marketing continue to top local and remote hiring charts because businesses need job-ready execution from day one.",
-    date: "Nov 2026",
-    category: "Course Guide",
-    icon: BookOpen,
-    image: "/images/hero/image_693c16e8edc0f.png",
-  },
-  {
-    id: "upgrade-skills",
-    featured: false,
-    title: "Upgrade Your Skills with Professional Computer Training",
-    excerpt:
-      "How structured mentorship and live practical labs accelerate career growth for students and working professionals.",
-    content:
-      "Structured lab practice, personal trainer feedback, and portfolio projects help learners turn basic computer familiarity into verified professional competence.",
-    date: "Oct 2026",
-    category: "Professional Growth",
-    icon: Briefcase,
-    image: "/images/hero/image_69461fecb4485.png",
-  },
-];
-
-const PostsSection = () => {
+const PostsSection = ({ posts = POSTS_DATA }) => {
   const [sectionRef, inView] = useInView();
   const [activePost, setActivePost] = useState(null);
+
+  if (posts.length === 0) return null;
 
   const featuredPost = posts[0];
   const secondaryPosts = posts.slice(1);

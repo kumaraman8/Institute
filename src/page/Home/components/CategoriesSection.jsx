@@ -1,85 +1,13 @@
-import {
-  GraduationCap,
-  Palette,
-  BookOpenCheck,
-  Code2,
-  Calculator,
-  Award,
-  ScrollText,
-  Briefcase,
-  ArrowRight,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import SectionTitle from "../../../components/Common/SectionTitle";
 import { useInView } from "../../../hooks/useInView";
+import { getIconByName } from "../../../utils/iconMap";
+import { CATEGORIES_DATA } from "../../../data/instituteData";
 
-const categories = [
-  {
-    title: "College / Degree Course",
-    count: "6 Courses",
-    icon: GraduationCap,
-    bg: "bg-indigo-50",
-    color: "text-indigo-600",
-    ring: "group-hover:ring-indigo-200",
-  },
-  {
-    title: "Graphic Designing Course",
-    count: "12 Courses",
-    icon: Palette,
-    bg: "bg-pink-50",
-    color: "text-pink-600",
-    ring: "group-hover:ring-pink-200",
-  },
-  {
-    title: "Open School Admission",
-    count: "2 Courses",
-    icon: BookOpenCheck,
-    bg: "bg-amber-50",
-    color: "text-amber-600",
-    ring: "group-hover:ring-amber-200",
-  },
-  {
-    title: "All Programming Course",
-    count: "10 Courses",
-    icon: Code2,
-    bg: "bg-sky-50",
-    color: "text-[#006ea6]",
-    ring: "group-hover:ring-sky-200",
-  },
-  {
-    title: "E-Accounting Course",
-    count: "7 Courses",
-    icon: Calculator,
-    bg: "bg-emerald-50",
-    color: "text-emerald-600",
-    ring: "group-hover:ring-emerald-200",
-  },
-  {
-    title: "Certificate Course",
-    count: "16 Courses",
-    icon: Award,
-    bg: "bg-purple-50",
-    color: "text-purple-600",
-    ring: "group-hover:ring-purple-200",
-  },
-  {
-    title: "Diploma Course",
-    count: "10 Courses",
-    icon: ScrollText,
-    bg: "bg-blue-50",
-    color: "text-[#2f57ef]",
-    ring: "group-hover:ring-blue-200",
-  },
-  {
-    title: "Professional Course",
-    count: "7 Courses",
-    icon: Briefcase,
-    bg: "bg-rose-50",
-    color: "text-rose-600",
-    ring: "group-hover:ring-rose-200",
-  },
-];
-
-const CategoriesSection = ({ onSelectCategory }) => {
+const CategoriesSection = ({
+  categories = CATEGORIES_DATA,
+  onSelectCategory,
+}) => {
   const [sectionRef, inView] = useInView();
 
   return (
@@ -95,7 +23,7 @@ const CategoriesSection = ({ onSelectCategory }) => {
 
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {categories.map((item, idx) => {
-            const Icon = item.icon;
+            const Icon = item.icon || getIconByName(item.iconName);
             return (
               <a
                 key={item.title}

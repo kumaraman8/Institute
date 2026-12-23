@@ -1,42 +1,8 @@
 import { useEffect, useState } from "react";
-import { Building2, Trophy, Laptop, GraduationCap } from "lucide-react";
 import SectionTitle from "../../../components/Common/SectionTitle";
 import { useInView } from "../../../hooks/useInView";
-
-const stats = [
-  {
-    target: 150,
-    suffix: "+",
-    label: "Placement Partners",
-    icon: Building2,
-    iconBg: "bg-sky-50 text-[#006ea6]",
-    staggered: false,
-  },
-  {
-    target: 8,
-    suffix: "+",
-    label: "Years of Excellence",
-    icon: Trophy,
-    iconBg: "bg-amber-50 text-amber-600",
-    staggered: true,
-  },
-  {
-    target: 100,
-    suffix: "+",
-    label: "Courses Offered",
-    icon: Laptop,
-    iconBg: "bg-indigo-50 text-[#2f57ef]",
-    staggered: false,
-  },
-  {
-    target: 10000,
-    suffix: "+",
-    label: "Students Trained",
-    icon: GraduationCap,
-    iconBg: "bg-pink-50 text-pink-600",
-    staggered: true,
-  },
-];
+import { getIconByName } from "../../../utils/iconMap";
+import { ACHIEVEMENTS_DATA } from "../../../data/instituteData";
 
 const OdometerCounter = ({ target, suffix, active }) => {
   const [value, setValue] = useState(0);
@@ -72,7 +38,7 @@ const OdometerCounter = ({ target, suffix, active }) => {
   );
 };
 
-const AchievementsSection = () => {
+const AchievementsSection = ({ stats = ACHIEVEMENTS_DATA }) => {
   const [sectionRef, inView] = useInView({ threshold: 0.2 });
 
   return (
@@ -96,7 +62,7 @@ const AchievementsSection = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
             {stats.map((stat, idx) => {
-              const Icon = stat.icon;
+              const Icon = stat.icon || getIconByName(stat.iconName);
               return (
                 <div
                   key={stat.label}

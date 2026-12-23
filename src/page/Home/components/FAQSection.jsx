@@ -2,47 +2,9 @@ import { useState } from "react";
 import { Plus, Minus, ShieldCheck, HelpCircle } from "lucide-react";
 import SectionTitle from "../../../components/Common/SectionTitle";
 import { useInView } from "../../../hooks/useInView";
+import { FAQ_DATA } from "../../../data/instituteData";
 
-const faqItems = [
-  {
-    q: "Do you provide certificates recognized by companies?",
-    a: "Yes. Upon successful completion of your course and assessment at EduSphere Institute of Technology, you receive an ISO 9001:2015 certified verifiable certificate recognized for private and skill-based roles.",
-  },
-  {
-    q: "Do you offer demo classes before admission?",
-    a: "Yes! Prospective students can attend free demo sessions to experience our lab facilities, teaching methodology, and course structure before enrolling.",
-  },
-  {
-    q: "Are the classes practical or only theory?",
-    a: "Our training focuses heavily on practical lab execution—every student works on dedicated systems with live projects, assignments, and real software tools.",
-  },
-  {
-    q: "What are the batch timings available?",
-    a: "We offer flexible morning, afternoon, and evening batches as well as weekend tracks for college students and working professionals.",
-  },
-  {
-    q: "Can beginners with no computer background join?",
-    a: "Absolutely. Our courses start from foundational concepts and progress step-by-step to advanced professional tools with personal mentor guidance.",
-  },
-  {
-    q: "Do you provide placement or interview assistance?",
-    a: "Yes, we support students with resume building, portfolio preparation, mock interviews, and referrals through our placement partners.",
-  },
-  {
-    q: "Is installment fee payment available?",
-    a: "Yes, flexible monthly installment options are available for diploma and long-duration professional programs.",
-  },
-  {
-    q: "Can students verify their certificates online?",
-    a: "Yes, every issued certificate carries a unique verification code so employers and institutions can validate student credentials.",
-  },
-  {
-    q: "How do I enroll in a course at EduSphere?",
-    a: "Click the Enroll Now button in the header, choose your preferred course, or visit our campus for free academic counseling.",
-  },
-];
-
-const FAQSection = () => {
+const FAQSection = ({ faqItems = FAQ_DATA }) => {
   const [sectionRef, inView] = useInView();
   const [openIndex, setOpenIndex] = useState(0);
 

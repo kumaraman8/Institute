@@ -2,63 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import SectionTitle from "../../../components/Common/SectionTitle";
 import { useInView } from "../../../hooks/useInView";
+import { TESTIMONIALS_DATA } from "../../../data/instituteData";
 
-const testimonials = [
-  {
-    name: "Rohit Sharma",
-    role: "Student",
-    initials: "RS",
-    avatarBg: "from-[#006ea6] to-[#2f57ef]",
-    text: "EduSphere Institute of Technology completely transformed my confidence with computers. The trainers explain every concept with live lab exercises, and the ADCA & Tally Prime projects helped me secure an accounting executive role right after completion.",
-  },
-  {
-    name: "Jyoti Verma",
-    role: "Student",
-    initials: "JV",
-    avatarBg: "from-[#ec4899] to-[#8b5cf6]",
-    text: "यहाँ के सभी शिक्षक बहुत सहयोगी हैं। प्रैक्टिकल लैब में हर छात्र को अलग सिस्टम मिलता है जिससे काम सीखना बहुत आसान हो जाता है। ग्राफिक डिजाइनिंग सीखकर आज मैं फ्रीलांस प्रोजेक्ट्स कर रही हूँ।",
-  },
-  {
-    name: "Alisha Khan",
-    role: "Student",
-    initials: "AK",
-    avatarBg: "from-[#2f57ef] to-[#38bdf8]",
-    text: "Joining the Full Stack Web Development course at EduSphere was the best decision of my academic journey. From HTML & Tailwind to React projects, every class felt practical and career-oriented.",
-  },
-  {
-    name: "Prachi Gupta",
-    role: "Student",
-    initials: "PG",
-    avatarBg: "from-[#7c3aed] to-[#ec4899]",
-    text: "The supportive learning environment, regular assessments, and interview preparation sessions set EduSphere apart. Even beginners with zero prior computer background quickly become comfortable building real work.",
-  },
-  {
-    name: "Ragini Tiwari",
-    role: "Student",
-    initials: "RT",
-    avatarBg: "from-[#059669] to-[#006ea6]",
-    text: "मैंने यहाँ से E-Accounting और GST का कोर्स किया। प्रैक्टिकल रिटर्न फाइलिंग और इनवॉइसिंग की प्रैक्टिस की वजह से मुझे ऑफिस में काम करने में बिल्कुल दिक्कत नहीं हुई।",
-  },
-  {
-    name: "Pooja Chauhan",
-    role: "Student",
-    initials: "PC",
-    avatarBg: "from-[#f59e0b] to-[#ef4444]",
-    text: "Small batch sizes ensure personal attention for every student. Whenever I got stuck during practical assignments, the faculty patiently walked me through the solution step by step.",
-  },
-  {
-    name: "Sachin Kumar",
-    role: "Student",
-    initials: "SK",
-    avatarBg: "from-[#006ea6] to-[#0d9488]",
-    text: "एडुस्फीयर इंस्टीट्यूट में सिर्फ किताबें नहीं पढ़ाई जातीं बल्कि असली काम करना सिखाया जाता है। सर्टिफिकेट और प्लेसमेंट सपोर्ट दोनों बहुत बढ़िया हैं।",
-  },
-];
-
-// Duplicate once for continuous horizontal auto-scroll loop
-const loopTestimonials = [...testimonials, ...testimonials];
-
-const TestimonialsSection = () => {
+const TestimonialsSection = ({ testimonials = TESTIMONIALS_DATA }) => {
+  // Duplicate once for continuous horizontal auto-scroll loop
+  const loopTestimonials = [...testimonials, ...testimonials];
   const [sectionRef, inView] = useInView();
   const railRef = useRef(null);
   const [isPaused, setIsPaused] = useState(false);

@@ -2,79 +2,13 @@ import { useState } from "react";
 import { Phone, Mail, Award, CheckCircle2 } from "lucide-react";
 import SectionTitle from "../../../components/Common/SectionTitle";
 import { useInView } from "../../../hooks/useInView";
+import { STAFF_DATA } from "../../../data/instituteData";
 
-const staffMembers = [
-  {
-    id: "radha",
-    name: "Radha Sharma",
-    role: "Center Manager / Senior Trainer",
-    initials: "RS",
-    gradient: "from-[#006ea6] to-[#2f57ef]",
-    bio: "Guides student counseling, academic planning, and computer application batches with 8+ years of hands-on teaching experience.",
-    phone: "+91 98110 00101",
-    email: "admissions@edusphere.edu.in",
-    specialty: "ADCA, Office Automation & Mentoring",
-  },
-  {
-    id: "riya",
-    name: "Riya Verma",
-    role: "Front Desk / Academic Coordinator",
-    initials: "RV",
-    gradient: "from-[#ec4899] to-[#8b5cf6]",
-    bio: "Coordinates batch schedules, student onboarding, exam registrations, and parent communication with a student-first approach.",
-    phone: "+91 98110 00102",
-    email: "support@edusphere.edu.in",
-    specialty: "Student Onboarding & Counseling",
-  },
-  {
-    id: "manshi",
-    name: "Manshi Gupta",
-    role: "Graphic Design & UI Instructor",
-    initials: "MG",
-    gradient: "from-[#7c3aed] to-[#ec4899]",
-    bio: "Leads practical design studios covering Photoshop, Illustrator, CorelDRAW, branding systems, and social media creatives.",
-    phone: "+91 98110 00103",
-    email: "design@edusphere.edu.in",
-    specialty: "Graphic Design & Video Editing",
-  },
-  {
-    id: "ragini",
-    name: "Ragini Tiwari",
-    role: "E-Accounting & Tally Trainer",
-    initials: "RT",
-    gradient: "from-[#059669] to-[#006ea6]",
-    bio: "Specializes in Tally Prime, GST compliance, TDS filing, and corporate financial accounting workflows for job readiness.",
-    phone: "+91 98110 00104",
-    email: "accounts@edusphere.edu.in",
-    specialty: "Tally Prime, GST & Payroll",
-  },
-  {
-    id: "arshad",
-    name: "Arshad Khan",
-    role: "Full Stack Programming Lead",
-    initials: "AK",
-    gradient: "from-[#1e3a8a] to-[#2f57ef]",
-    bio: "Mentors students in C, C++, Python, JavaScript, React, and real-world software engineering projects for tech placements.",
-    phone: "+91 98110 00105",
-    email: "tech@edusphere.edu.in",
-    specialty: "MERN Stack & Python Development",
-  },
-  {
-    id: "kamal",
-    name: "Kamal Kumar Sahu",
-    role: "Hardware & Networking Specialist",
-    initials: "KS",
-    gradient: "from-[#0284c7] to-[#0f766e]",
-    bio: "Trains learners on computer hardware assembly, printer diagnostics, chip-level troubleshooting, and networking setups.",
-    phone: "+91 98110 00106",
-    email: "hardware@edusphere.edu.in",
-    specialty: "Hardware, Networking & Diagnostics",
-  },
-];
-
-const StaffSection = () => {
+const StaffSection = ({ staffMembers = STAFF_DATA }) => {
   const [sectionRef, inView] = useInView();
-  const [activeId, setActiveId] = useState(staffMembers[0].id);
+  const [activeId, setActiveId] = useState(staffMembers[0]?.id || "");
+
+  if (staffMembers.length === 0) return null;
 
   const activeMember =
     staffMembers.find((member) => member.id === activeId) || staffMembers[0];

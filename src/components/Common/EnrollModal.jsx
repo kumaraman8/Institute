@@ -1,17 +1,38 @@
 import { useState } from "react";
 import { X, CheckCircle2, GraduationCap } from "lucide-react";
+import { useApi } from "../../hooks/useApi";
+import { APP_CONFIG } from "../../config/appConfig";
 
-const EnrollModal = ({ initialCourse = "", onClose }) => {
+/**
+ * EnrollModal demonstrates both:
+ *   - Props: `initialCourse`, `siteInfo`, `onClose`
+ *   - ApiContext: `submitEnquiry()` via `useApi()`
+ */
+const EnrollModal = ({ initialCourse = "", siteInfo = APP_CONFIG, onClose }) => {
+  const { submitEnquiry } = useApi();
+
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [course, setCourse] = useState(
     initialCourse || "Advance Diploma In Computer Application (ADCA)"
   );
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    setErrorMsg("");
+
+    try {
+      await submitEnquiry({ name, phone, course, source: "Enroll Modal" });
+      setSubmitted(true);
+    } catch (err) {
+      setErrorMsg(err.message || "Could not submit your enquiry. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -44,8 +65,8 @@ const EnrollModal = ({ initialCourse = "", onClose }) => {
             </h3>
             <p className="mt-2 text-sm text-[#475467]">
               Thank you, <span className="font-semibold">{name}</span>. Our
-              academic counselor at EduSphere Institute of Technology will reach
-              out shortly regarding{" "}
+              academic counselor at {siteInfo.shortName} Institute of Technology
+              will reach out shortly regarding{" "}
               <span className="font-semibold text-[#006ea6]">{course}</span>.
             </p>
             <button
@@ -67,7 +88,7 @@ const EnrollModal = ({ initialCourse = "", onClose }) => {
                   Enroll / Request Callback
                 </h3>
                 <p className="text-xs text-[#667085]">
-                  EduSphere Institute of Technology
+                  {siteInfo.shortName} Institute of Technology
                 </p>
               </div>
             </div>
@@ -114,11 +135,18 @@ const EnrollModal = ({ initialCourse = "", onClose }) => {
                 />
               </div>
 
+              {errorMsg && (
+                <p className="text-xs text-red-600 bg-red-50 px-3 py-2 rounded-lg">
+                  {errorMsg}
+                </p>
+              )}
+
               <button
                 type="submit"
-                className="w-full py-3 rounded-xl bg-[#006ea6] hover:bg-[#005885] text-white font-semibold text-sm shadow-md transition-colors cursor-pointer"
+                disabled={submitting}
+                className="w-full py-3 rounded-xl bg-[#006ea6] hover:bg-[#005885] disabled:opacity-60 text-white font-semibold text-sm shadow-md transition-colors cursor-pointer"
               >
-                Submit Enquiry
+                {submitting ? "Submitting..." : "Submit Enquiry"}
               </button>
             </form>
           </>

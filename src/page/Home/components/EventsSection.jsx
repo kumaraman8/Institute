@@ -2,60 +2,21 @@ import { useEffect, useState } from "react";
 import { MapPin, Clock, ChevronLeft, ChevronRight, Calendar } from "lucide-react";
 import SectionTitle from "../../../components/Common/SectionTitle";
 import { useInView } from "../../../hooks/useInView";
+import { EVENTS_DATA } from "../../../data/instituteData";
 
-const events = [
-  {
-    id: "cert-dist",
-    title: "Certificate Distribution Ceremony",
-    date: "16 Mar",
-    year: "2026",
-    location: "EduSphere Main Campus",
-    time: "10:00 am - 04:00 pm",
-    image: "/images/hero/image_693ac564b53f7.png",
-    tag: "Annual Ceremony",
-  },
-  {
-    id: "skill-dev",
-    title: "Skill Development & Career Workshop",
-    date: "15 May",
-    year: "2026",
-    location: "Seminar Hall, EduSphere",
-    time: "11:00 am - 02:00 pm",
-    image: "/images/hero/image_69461fecb4485.png",
-    tag: "Live Hands-On",
-  },
-  {
-    id: "tech-expo",
-    title: "Web & Design Project Expo 2026",
-    date: "21 Jun",
-    year: "2026",
-    location: "Innovation Lab, EduSphere",
-    time: "09:30 am - 03:30 pm",
-    image: "/images/hero/image_693f9234e2feb.png",
-    tag: "Student Showcase",
-  },
-  {
-    id: "placement-drive",
-    title: "Campus Placement & Interview Drive",
-    date: "10 Jul",
-    year: "2026",
-    location: "EduSphere Placement Cell",
-    time: "10:00 am - 05:00 pm",
-    image: "/images/hero/image_693c16e8edc0f.png",
-    tag: "Career Drive",
-  },
-];
-
-const EventsSection = () => {
+const EventsSection = ({ events = EVENTS_DATA }) => {
   const [sectionRef, inView] = useInView();
   const [startIndex, setStartIndex] = useState(0);
 
   useEffect(() => {
+    if (events.length === 0) return;
     const timer = setInterval(() => {
       setStartIndex((prev) => (prev + 1) % events.length);
     }, 6000);
     return () => clearInterval(timer);
-  }, []);
+  }, [events.length]);
+
+  if (events.length === 0) return null;
 
   const visibleEvents = [0, 1, 2].map(
     (offset) => events[(startIndex + offset) % events.length]

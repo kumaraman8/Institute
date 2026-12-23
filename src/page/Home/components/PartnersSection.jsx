@@ -1,19 +1,9 @@
-import { ShieldCheck, Award, Cpu, Globe, Briefcase, Layers, Landmark, Sparkles } from "lucide-react";
+import { getIconByName } from "../../../utils/iconMap";
+import { PARTNERS_DATA } from "../../../data/instituteData";
 
-const partners = [
-  { name: "ISO 9001:2015 Certified", icon: ShieldCheck },
-  { name: "Skill India Aligned", icon: Award },
-  { name: "TechCore Labs", icon: Cpu },
-  { name: "Global Digital Academy", icon: Globe },
-  { name: "CareerBridge Partners", icon: Briefcase },
-  { name: "DesignCraft Studio", icon: Layers },
-  { name: "FinBooks GST Council", icon: Landmark },
-  { name: "EduSphere Placement Cell", icon: Sparkles },
-];
+const PartnersSection = ({ partners = PARTNERS_DATA }) => {
+  const loopPartners = [...partners, ...partners];
 
-const loopPartners = [...partners, ...partners];
-
-const PartnersSection = () => {
   return (
     <section className="w-full py-12 bg-white border-y border-gray-100 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 text-center mb-8">
@@ -27,7 +17,7 @@ const PartnersSection = () => {
       <div className="brand-marquee-wrapper w-full overflow-hidden">
         <div className="brand-marquee-track">
           {loopPartners.map((partner, idx) => {
-            const Icon = partner.icon;
+            const Icon = partner.icon || getIconByName(partner.iconName);
             return (
               <div
                 key={`${partner.name}-${idx}`}

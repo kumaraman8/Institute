@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Outlet } from "react-router-dom";
 import Header from "../components/Header/Header";
 import Navbar from "../components/Navbar/Navbar";
 import AnnouncementBar from "../components/AnnouncementBar/AnnouncementBar";
@@ -7,31 +7,41 @@ import ScrollToTop from "../components/Common/ScrollToTop";
 import PromoPopup from "../components/Common/PromoPopup";
 import EnrollModal from "../components/Common/EnrollModal";
 
-const PublicLayout = ({ renderContent }) => {
-  const [enrollOpen, setEnrollOpen] = useState(false);
-  const [selectedCourse, setSelectedCourse] = useState("");
-
-  const openEnroll = (courseTitle = "") => {
-    setSelectedCourse(courseTitle);
-    setEnrollOpen(true);
-  };
-
+/**
+ * PublicLayout provides the shared shell (Header, Navbar, Footer, Modals)
+ * for all public pages.
+ *
+ * All values come clearly from App.jsx via props,
+ * and the current active page renders inside <Outlet />.
+ */
+const PublicLayout = ({
+  siteInfo,
+  enrollOpen,
+  selectedCourse,
+  onOpenEnroll,
+  onCloseEnroll,
+}) => {
   return (
     <div className="min-h-screen flex flex-col bg-white pb-20 sm:pb-0">
-      <Header />
-      <Navbar onOpenEnroll={openEnroll} />
-      <AnnouncementBar />
+      <Header siteInfo={siteInfo} />
+      <Navbar siteInfo={siteInfo} onOpenEnroll={onOpenEnroll} />
+      <AnnouncementBar message={siteInfo.announcement} />
 
-      <main className="flex-1">{renderContent({ onOpenEnroll: openEnroll })}</main>
+      {/* React Router renders the matching child route page here */}
+      <main className="flex-1">
+        <Outlet />
+      </main>
 
-      <Footer onOpenEnroll={openEnroll} />
+      <Footer siteInfo={siteInfo} onOpenEnroll={onOpenEnroll} />
       <ScrollToTop />
-      <PromoPopup onEnroll={openEnroll} />
+      {/* <PromoPopup onEnroll={onOpenEnroll} /> */}
+
       {enrollOpen && (
         <EnrollModal
           key={selectedCourse}
           initialCourse={selectedCourse}
-          onClose={() => setEnrollOpen(false)}
+          siteInfo={siteInfo}
+          onClose={onCloseEnroll}
         />
       )}
     </div>
