@@ -34,7 +34,7 @@ const PublicLayout = ({
 
       <Footer siteInfo={siteInfo} onOpenEnroll={onOpenEnroll} />
       <ScrollToTop />
-      {/* <PromoPopup onEnroll={onOpenEnroll} /> */}
+      <PromoPopup onEnroll={onOpenEnroll} />
 
       {enrollOpen && (
         <EnrollModal
